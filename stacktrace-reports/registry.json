@@ -13551,7 +13551,7 @@
       },
       "fixed_in": "2026.06.2-dev.02",
       "last_updated": "2026-12-07",
-      "notes": "Crash at RicWellPathExportCompletionDataFeature.cpp:163 which is propertyDialog.exec() (modal Qt property dialog); frames 2-30 between the handler and RiaGuiApplication::notify are unsymbolized Qt/caf event frames, so the fault is inside dialog event handling, not in the export code. Not related to #14452 (RimFracture::startMD, fixed by dd16739a37 and shipped); the line is unchanged on dev. Uncertain because the true faulting frame is unknown and there is no repro.",
+      "notes": "",
       "opm_issue": {
         "number": 14452,
         "state": "CLOSED",
@@ -13580,7 +13580,7 @@
         "RiuMainWindow::customMenuRequested"
       ],
       "signature_id": "6eb7c64d280f",
-      "status": "no-fix-found",
+      "status": "resolved",
       "top_frame": "RicWellPathExportCompletionDataFeature::prepareExportSettingsAndExportCompletions",
       "weeks": {
         "2026-11-27": {
@@ -14854,7 +14854,7 @@
     },
     "793fc37829ff": {
       "last_updated": "2026-12-07",
-      "notes": "Linux (DontUseNativeDialog) crash inside the Qt QFileDialog event loop; the faulting frames are in Qt with no ResInsight symbols, RiuFileDialogTools just forwards to QFileDialog with unchanged arguments. No ResInsight null deref or bad argument found. Uncertain because the fault site is inside Qt and there is no repro.",
+      "notes": "",
       "opm_issue": null,
       "pr": null,
       "representative_stack": [
@@ -14879,7 +14879,7 @@
         "RiuMainWindow::customMenuRequested"
       ],
       "signature_id": "793fc37829ff",
-      "status": "no-fix-found",
+      "status": "new",
       "top_frame": "RiuFileDialogTools::getOpenFileNames",
       "weeks": {
         "2026-12-04": {
@@ -15042,17 +15042,8 @@
     "7b694d245664": {
       "last_updated": "2026-12-07",
       "notes": "",
-      "opm_issue": {
-        "number": 15315,
-        "state": "OPEN",
-        "url": "https://github.com/OPM/ResInsight/issues/15315"
-      },
-      "pr": {
-        "branch": "15315-fracture-template-null",
-        "number": 15316,
-        "state": "OPEN",
-        "url": "https://github.com/OPM/ResInsight/pull/15316"
-      },
+      "opm_issue": null,
+      "pr": null,
       "representative_stack": [
         "[0] performCrashLogging at ResInsight/ApplicationExeCode/RiaMainTools.cpp:259",
         "[1] manageSegFailureSA(int, siginfo_t*, void*) at ResInsight/ApplicationExeCode/RiaMainTools.cpp:400",
@@ -15086,7 +15077,7 @@
         "RicWellPathExportMswGeometryPath::buildMswWellExportData"
       ],
       "signature_id": "7b694d245664",
-      "status": "pr-open",
+      "status": "new",
       "top_frame": "caf::AppEnum<RimFractureTemplate::FracOrientationEnum>::operator RimFractureTemplate::FracOrientationEnum",
       "weeks": {
         "2026-12-04": {
@@ -17216,9 +17207,18 @@
     },
     "97899d10a574": {
       "last_updated": "2026-12-07",
-      "notes": "Crash in Opm::EclIO::ESmry::make_esmry_file at ESmry.cpp:1111 (inlined loadData) while creating an ESMRY file, on Linux 2026.11.1. Findings: ResInsight caller RifOpmCommonEclipseSummary::writeEsmryFile is wrapped in try/catch(std::exception) so the fault is a signal, not an exception. Most likely cause is the binary branch of ESmry::loadData(): the block element count num is only validated against the remaining count after the inner loop, so a corrupt or concurrently rewritten UNSMRY header with num > rest indexes keywpos[p] beyond nParamsSpecFile (heap OOB, then vectorData[garbage]). Upstream OPM/opm-common master has identical code. Uncertain because the code is in the CeetronSolutions/opm-common submodule (cannot be fixed in a ResInsight PR) and there is no repro or file. Suggested upstream patch: throw in loadData when num > rest before the read loop.",
-      "opm_issue": null,
-      "pr": null,
+      "notes": "Fix is the opm-common guard in CeetronSolutions/opm-common#17 (merged); PR 15318 bumps the submodule. Cause is likely but unconfirmed (no repro).",
+      "opm_issue": {
+        "number": 15317,
+        "state": "OPEN",
+        "url": "https://github.com/OPM/ResInsight/issues/15317"
+      },
+      "pr": {
+        "branch": "15317-esmry-corrupt-data-guard",
+        "number": 15318,
+        "state": "OPEN",
+        "url": "https://github.com/OPM/ResInsight/pull/15318"
+      },
       "representative_stack": [
         "[0] performCrashLogging at ResInsight/ApplicationExeCode/RiaMainTools.cpp:331",
         "[1] manageSegFailureSA(int, siginfo_t*, void*) at ResInsight/ApplicationExeCode/RiaMainTools.cpp:472",
@@ -17239,7 +17239,7 @@
         "RimFileSummaryCase::findRelatedFilesAndCreateReader"
       ],
       "signature_id": "97899d10a574",
-      "status": "no-fix-found",
+      "status": "pr-open",
       "top_frame": "RifOpmCommonEclipseSummary::writeEsmryFile",
       "weeks": {
         "2026-12-04": {
@@ -20417,9 +20417,18 @@
     },
     "bb10a352aaaf": {
       "last_updated": "2026-12-07",
-      "notes": "Crash in Opm::EclIO::ESmry::make_esmry_file at ESmry.cpp:1111 (inlined loadData) while creating an ESMRY file, on Linux 2026.11.1. Findings: ResInsight caller RifOpmCommonEclipseSummary::writeEsmryFile is wrapped in try/catch(std::exception) so the fault is a signal, not an exception. Most likely cause is the binary branch of ESmry::loadData(): the block element count num is only validated against the remaining count after the inner loop, so a corrupt or concurrently rewritten UNSMRY header with num > rest indexes keywpos[p] beyond nParamsSpecFile (heap OOB, then vectorData[garbage]). Upstream OPM/opm-common master has identical code. Uncertain because the code is in the CeetronSolutions/opm-common submodule (cannot be fixed in a ResInsight PR) and there is no repro or file. Suggested upstream patch: throw in loadData when num > rest before the read loop.",
-      "opm_issue": null,
-      "pr": null,
+      "notes": "Fix is the opm-common guard in CeetronSolutions/opm-common#17 (merged); PR 15318 bumps the submodule. Cause is likely but unconfirmed (no repro).",
+      "opm_issue": {
+        "number": 15317,
+        "state": "OPEN",
+        "url": "https://github.com/OPM/ResInsight/issues/15317"
+      },
+      "pr": {
+        "branch": "15317-esmry-corrupt-data-guard",
+        "number": 15318,
+        "state": "OPEN",
+        "url": "https://github.com/OPM/ResInsight/pull/15318"
+      },
       "representative_stack": [
         "[0] performCrashLogging at ResInsight/ApplicationExeCode/RiaMainTools.cpp:259",
         "[1] manageSegFailureSA(int, siginfo_t*, void*) at ResInsight/ApplicationExeCode/RiaMainTools.cpp:400",
@@ -20439,7 +20448,7 @@
         "RimFileSummaryCase::createSummaryReaderInterfaceThreadSafe"
       ],
       "signature_id": "bb10a352aaaf",
-      "status": "no-fix-found",
+      "status": "pr-open",
       "top_frame": "RifOpmCommonEclipseSummary::writeEsmryFile",
       "weeks": {
         "2026-12-04": {
@@ -20722,7 +20731,7 @@
     },
     "beda1c70d6a4": {
       "last_updated": "2026-12-07",
-      "notes": "Linux (DontUseNativeDialog) crash inside the Qt QFileDialog event loop; the faulting frames are in Qt with no ResInsight symbols, RiuFileDialogTools just forwards to QFileDialog with unchanged arguments. No ResInsight null deref or bad argument found. Uncertain because the fault site is inside Qt and there is no repro.",
+      "notes": "",
       "opm_issue": null,
       "pr": null,
       "representative_stack": [
@@ -20747,7 +20756,7 @@
         "RiuMainWindow::customMenuRequested"
       ],
       "signature_id": "beda1c70d6a4",
-      "status": "no-fix-found",
+      "status": "new",
       "top_frame": "RiuFileDialogTools::getOpenFileNames",
       "weeks": {
         "2026-12-04": {
@@ -22466,7 +22475,7 @@
     },
     "c84d187cbb83": {
       "last_updated": "2026-12-07",
-      "notes": "Crash in cvf::Vector3<double>::Vector3(cvf::Vector3<float> const&) at cvfVector3.inl:104; the stack has no caller frames (only handler frames and the constructor), so the calling site and offending input are unknown. The constructor itself is a trivial component copy, so the fault must be a bad source reference (dangling or null) in an unknown caller. Uncertain because no ResInsight caller is identifiable.",
+      "notes": "",
       "opm_issue": null,
       "pr": null,
       "representative_stack": [
@@ -22478,7 +22487,7 @@
         "cvf::Vector3<double>::Vector3<cvf::Vector3<float> >"
       ],
       "signature_id": "c84d187cbb83",
-      "status": "no-fix-found",
+      "status": "new",
       "top_frame": "cvf::Vector3<double>::Vector3<cvf::Vector3<float> >",
       "weeks": {
         "2026-11-27": {
@@ -24654,7 +24663,7 @@
     },
     "e01a932c7977": {
       "last_updated": "2026-12-07",
-      "notes": "Linux (DontUseNativeDialog) crash inside the Qt QFileDialog event loop; the faulting frames are in Qt with no ResInsight symbols, RiuFileDialogTools just forwards to QFileDialog with unchanged arguments. No ResInsight null deref or bad argument found. Uncertain because the fault site is inside Qt and there is no repro.",
+      "notes": "",
       "opm_issue": null,
       "pr": null,
       "representative_stack": [
@@ -24675,7 +24684,7 @@
         "caf::CmdFeature::actionTriggered"
       ],
       "signature_id": "e01a932c7977",
-      "status": "no-fix-found",
+      "status": "new",
       "top_frame": "RiuFileDialogTools::getOpenFileName",
       "weeks": {
         "2026-11-27": {
